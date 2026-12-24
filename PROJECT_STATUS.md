@@ -13,6 +13,12 @@
 - The [web guide](web/README.md) covers controls, Excel import and browser tests. Plotly.js 4.1.1 and SheetJS CE 0.20.3 are bundled with their licenses. SheetJS loads in a worker only when a local workbook is opened.
 - The plot stays square and uses 800 × 800 pixels when space permits. Narrow screens use fewer tick labels without changing coordinate ranges. The dataset picker supports substring search. **Open Excel File** reads the first sheet locally without sending the workbook to a server. Files are held only for the current page session.
 
+## Public deployment
+
+- GitHub Pages serves the root of [gh-pages at a77bdb6](https://github.com/BugCube/NucleiPocketViewer3D/commit/a77bdb66ebc98d0e148eef9d4e95c0cd6e90125c) with HTTPS enforced. This deployment contains the contents of [web/site at cfb43d4](https://github.com/BugCube/NucleiPocketViewer3D/tree/cfb43d4f28671e298c1fecfad7cce2a7c14d9d96/web/site) and an empty `.nojekyll` file. No merge into `main` was made.
+- GitHub reported a successful build. The public URL returned HTTP 200 without authentication. All 32 served files (7,641,107 bytes), including all 21 datasets, matched the reviewed Git files byte for byte.
+- On the live site in Microsoft Edge 159.0.4402.72, published JSON and local Excel imports matched the original workbooks for all 55,653 rows and 166,959 coordinates. All 1,344 filter combinations and error recovery checks passed. The camera test passed with 82 wheel inputs, 43 redraws and no WebGL context losses. The browser reported no errors. All 123 network requests were GETs to the public site.
+
 ## Verification
 
 Both Windows Chromium 161.0.8219.4 and Microsoft Edge 159.0.4402.72 passed the standalone [web tests](web/tests.py) using a temporary local server with the site below a subdirectory. The browser checks use the original workbooks as their reference.
