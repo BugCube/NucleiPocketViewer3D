@@ -1,0 +1,9 @@
+# Preserve the published bytes even on Windows checkouts with autocrlf enabled.
+/NucleiPocketViewer3D-V1.0.py -text
+/README.md -text
+/data/*.xlsx binary
+
+/Start-Web.cmd text eol=crlf
+/web/site/data/*.json text eol=lf linguist-generated
+/web/site/vendor/* -text linguist-vendored
+/web/site/vendor/*.min.js -diff

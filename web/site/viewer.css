@@ -1,0 +1,103 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: white;
+  font: 14px Arial, sans-serif;
+  color: #14191f;
+  text-align: center;
+}
+main { padding: 10px 8px 0; }
+h1 { margin: 0 0 9px; font-size: 20px; line-height: 24px; }
+.controls { width: min(100%, 552px); margin: 0 auto; }
+.files { display: flex; gap: 6px; margin-bottom: 9px; }
+.picker { min-width: 0; flex: 1; position: relative; }
+.picker::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 11px;
+  width: 7px;
+  height: 7px;
+  border: solid #384451;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+input, button {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #aeb6bf;
+  border-radius: 4px;
+  background: white;
+}
+input { padding: 0 29px 0 10px; height: 34px; width: 100%; text-overflow: ellipsis; }
+input[aria-expanded=false] { cursor: pointer; }
+#datasets {
+  position: absolute;
+  top: 100%;
+  z-index: 3;
+  left: 0;
+  min-width: 100%;
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  max-height: min(50vh, 360px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  padding: 3px;
+  margin: 4px 0 0;
+  background: white;
+  border: 1px solid #aeb6bf;
+  border-radius: 5px;
+  box-shadow: 0 6px 16px #13263c1c;
+  text-align: left;
+}
+#datasets li { padding: 8px; border-radius: 3px; overflow-wrap: anywhere; }
+#datasets [role=option] { cursor: pointer; }
+#datasets [aria-selected=true] { font-weight: bold; }
+#datasets [role=option]:hover, #datasets .highlight { background: #e5effb; }
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+  margin: 6px 0;
+}
+button {
+  background: #eceef0;
+  min-height: 28px;
+  padding: 3px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#open-excel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+  background: #f5f6f7;
+}
+button:disabled, input:disabled { opacity: .6; cursor: default; }
+button:enabled:hover { border-color: #687581; filter: brightness(.96); }
+button:enabled:active { filter: brightness(.9); }
+button[aria-pressed=true] { background: lightgreen; border-color: #459652; color: #123019; }
+:focus-visible { outline: 2px solid #246bb6; outline-offset: 1px; }
+#error:not(:empty) { margin-top: 16px; color: #a72623; line-height: 1.5; overflow-wrap: anywhere; }
+#status:not(:empty) { margin-top: 24px; color: #455566; }
+#nuclei-plot {
+  /* Use V1.1's 800 px square wherever it fits. Keep the plot square on smaller screens. */
+  width: min(100%, 800px, max(440px, 100svh - 158px));
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+#nuclei-plot[aria-busy=true], #nuclei-plot[hidden] { visibility: hidden; }
+@media (max-width: 560px) {
+  .files { flex-wrap: wrap; }
+  .picker { flex: 1 1 100%; }
+  #open-excel { width: 100%; min-height: 34px; }
+  .buttons { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+  .buttons button { min-height: 32px; }
+  #filter-button-row { margin-top: 10px; }
+  input { font-size: 16px; }
+  input[aria-expanded=false]:not(:focus) { font-size: clamp(12px, 3.35vw, 14px); }
+}

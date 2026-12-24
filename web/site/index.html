@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>NucleiPocketViewer3D · Web</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./viewer.css">
+  <link rel="preload" href="./data/manifest.json" as="fetch" crossorigin>
+  <script defer src="./vendor/plotly-4.1.1.min.js"></script>
+  <script type="module" src="./viewer.js"></script>
+</head>
+<body>
+  <main>
+    <h1>NucleiPocketViewer3D</h1>
+    <div class="controls">
+      <div class="files">
+        <div class="picker">
+          <input id="nuclei-file-dropdown" type="text" role="combobox" aria-label="Dataset"
+                 aria-expanded="false" aria-autocomplete="list" aria-controls="datasets"
+                 autocomplete="off" spellcheck="false" disabled>
+          <ul id="datasets" role="listbox" aria-label="Datasets" hidden></ul>
+        </div>
+        <input type="file" id="workbook" accept=".xlsx" hidden>
+        <button type="button" id="open-excel" title="Read an .xlsx file on this device. No upload." disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true">
+            <path d="M3 19V5a1 1 0 0 1 1-1h5l3 3h7a1 1 0 0 1 1 1v3M3 19l3-8h16l-3 8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/>
+          </svg>
+          Open Excel File
+        </button>
+      </div>
+      <div class="buttons" role="group" aria-label="Camera views" id="view-button-row"></div>
+      <div class="buttons" role="group" aria-label="Spatial filters" id="filter-button-row"></div>
+      <div id="error" role="alert"></div>
+    </div>
+    <div id="status" role="status">Loading viewer…</div>
+    <script>
+      if (location.protocol === "file:") {
+        document.querySelector("#status").textContent =
+          "For local use, start the viewer with Start-Web.cmd in the project folder.";
+      }
+    </script>
+    <div id="nuclei-plot" role="region" aria-label="3D nuclei plot" aria-busy="true"
+         aria-describedby="gestures"></div>
+    <div id="gestures" hidden>Scroll to zoom, left-drag to rotate and right-drag to pan.</div>
+    <noscript>Enable JavaScript to view the 3D plot.</noscript>
+  </main>
+</body>
+</html>
